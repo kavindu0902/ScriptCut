@@ -1,0 +1,5 @@
+faster-whisper>=1.0,<2
+av>=11,<19
+numpy>=1.24
+imageio-ffmpeg>=0.5
+pywebview>=5,<7; sys_platform == "win32"

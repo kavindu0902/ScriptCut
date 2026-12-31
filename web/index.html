@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#09090b">
+<title>ScriptCut</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111113'/%3E%3Cpath d='M8 10h16v2H8zm0 5h10v2H8zm0 5h13v2H8z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#1a1a1e"/><path d="M8 10h16v2H8zm0 5h10v2H8zm0 5h13v2H8z" fill="#fff"/></svg>
+    <strong>ScriptCut</strong>
+    <span class="muted" id="projectName">Local edit by text</span>
+  </div>
+  <div class="top-actions">
+    <button type="button" id="openBtn">Open file</button>
+    <button type="button" id="transcribeBtn" disabled>Transcribe</button>
+    <button type="button" id="undoBtn" disabled>Undo</button>
+    <button type="button" id="redoBtn" disabled>Redo</button>
+    <button type="button" class="export" id="exportBtn" disabled>Export</button>
+  </div>
+</header>
+
+<section class="drop" id="drop">
+  <div class="drop-card">
+    <h1>Edit video by text</h1>
+    <p>Drop a talking-head clip here, or open a file. Everything stays on this computer.</p>
+    <button type="button" class="export" id="openHero">Open file</button>
+    <p class="muted">MP4, MOV, WEBM, MKV, MP3, WAV, M4A</p>
+    <ul class="recent" id="recent"></ul>
+  </div>
+</section>
+
+<div class="relink-banner" id="relinkBanner" hidden>
+  <span>The source file is missing. Relink it to keep editing and exporting.</span>
+  <button type="button" id="relinkBtn">Relink source</button>
+</div>
+
+<main class="studio" id="studio" hidden>
+  <section class="stage-col">
+    <div class="stage" id="stage">
+      <video id="player" playsinline></video>
+      <audio id="audio" hidden></audio>
+      <div class="audio-only" id="audioOnly" hidden>Audio clip</div>
+    </div>
+    <div class="transport">
+      <button type="button" id="playBtn">Play</button>
+      <label class="skip"><input type="checkbox" id="skipCut" checked> Skip cuts</label>
+      <span class="time" id="timeLabel">0:00.00 / 0:00.00</span>
+      <span class="stats" id="statsLabel"></span>
+    </div>
+    <canvas id="wave" height="88"></canvas>
+    <div class="job" id="jobBar" hidden>
+      <progress id="jobProgress" max="1" value="0"></progress>
+      <span id="jobText"></span>
+      <button type="button" id="stopBtn">Stop</button>
+    </div>
+  </section>
+
+  <aside class="transcript-col">
+    <div class="panel-head">
+      <h2>Transcript</h2>
+      <div class="row">
+        <button type="button" id="fillersBtn">Cut fillers</button>
+        <button type="button" id="retakesBtn">Find retakes</button>
+      </div>
+    </div>
+    <div class="retake-bar" id="retakeBar" hidden></div>
+    <div class="transcript" id="transcript"></div>
+  </aside>
+
+  <aside class="settings-col">
+    <h2>Edit</h2>
+    <label>Model
+      <select id="modelSel">
+        <option value="tiny">tiny (fastest)</option>
+        <option value="base">base</option>
+        <option value="small">small</option>
+      </select>
+    </label>
+    <label>FPS
+      <select id="fpsSel">
+        <option>23.976</option><option>24</option><option>25</option>
+        <option>29.97</option><option>30</option><option>50</option><option>60</option>
+      </select>
+    </label>
+    <label>Pre-roll ms <input type="number" id="preMs" min="0" max="2000" step="10"></label>
+    <label>Post-roll ms <input type="number" id="postMs" min="0" max="2000" step="10"></label>
+    <label>Min silence sec <input type="number" id="minSilence" min="0.05" max="10" step="0.05"></label>
+    <label>Min gap to cut sec <input type="number" id="minGap" min="0" max="5" step="0.01"></label>
+    <label>Retake threshold <input type="number" id="retakeThr" min="0.5" max="0.99" step="0.01"></label>
+    <label class="check"><input type="checkbox" id="detectFillers" checked> Detect fillers</label>
+    <label>Filler words
+      <textarea id="fillerList" rows="4"></textarea>
+    </label>
+    <button type="button" id="applySettings">Apply settings</button>
+    <h2>Export</h2>
+    <label class="check"><input type="checkbox" class="kind" value="mp4" checked> Trimmed video / audio</label>
+    <label class="check"><input type="checkbox" class="kind" value="srt" checked> SRT captions</label>
+    <label class="check"><input type="checkbox" class="kind" value="vtt"> VTT captions</label>
+    <label class="check"><input type="checkbox" class="kind" value="xml"> Premiere / Resolve XML</label>
+    <label class="check"><input type="checkbox" class="kind" value="fcpxml"> Final Cut FCPXML</label>
+    <label class="check"><input type="checkbox" class="kind" value="json"> JSON cut-list</label>
+    <p class="muted" id="saveHint"></p>
+  </aside>
+</main>
+
+<div class="toast" id="toast" hidden></div>
+<script src="/app.js"></script>
+</body>
+</html>

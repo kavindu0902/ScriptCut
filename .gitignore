@@ -1,0 +1,33 @@
+# Virtual environments
+venv/
+.venv/
+
+# Python bytecode
+__pycache__/
+*.pyc
+
+# PyInstaller / packaging output
+build/
+dist/
+*.exe
+*.zip
+
+# Local media
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.mp3
+*.wav
+*.m4a
+
+# Logs and runtime markers
+*.log
+.running
+.env
+
+# Local models, shortcuts, and editor junk
+models/
+*.lnk
+Thumbs.db
+Desktop.ini
