@@ -13,7 +13,7 @@ Free, local-first desktop 'Edit Video by Text' & bad-take remover for Windows. Z
 
 ## Screenshot
 
-Drop a studio screenshot at `assets/screenshot.png` to show the transcript, preview, and export panel here.
+![ScriptCut studio with preview, transcript, and export panel](assets/screenshot.png)
 
 ## Run from source
 
