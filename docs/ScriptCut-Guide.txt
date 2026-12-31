@@ -1,0 +1,59 @@
+ScriptCut
+Free, local "Edit Video by Text" for Windows
+
+What is this?
+ScriptCut is a free Windows app for talking-head videos. You edit the video by editing the words. Cut a sentence in the transcript, and that part is removed from the video. No account. No upload. No watermark.
+
+What does it do?
+- Transcribes your clip on your own computer
+- Lets you click words to jump to that moment
+- Cuts filler words like um, uh, and you know
+- Cuts long pauses and silence
+- Finds repeated / bad takes so you can keep the good one
+- Previews the edit with skip-cut playback
+- Exports a trimmed video, captions, or a timeline for Premiere, Resolve, or Final Cut
+
+Why use it?
+- Faster than cutting on a timeline by hand
+- Your videos stay on your PC
+- Free, with no watermark
+- Works offline after the first model download
+- Original file is never changed
+
+How to get it
+1. Download the installer:
+   https://github.com/kavindu0902/ScriptCut/releases/download/v1.0.0/ScriptCut-Setup-1.0.0.exe
+2. Open ScriptCut-Setup-1.0.0.exe
+3. If Windows says "Windows protected your PC", click More info, then Run anyway
+4. Finish the install. It does not need admin rights.
+
+Needs: Windows 10 or 11.
+
+How to use it
+1. Open ScriptCut
+2. Click Open file, or drop a video onto the window
+3. Click Transcribe and wait. The first time, it downloads a speech model once
+4. Click a word to play from there
+5. Double-click or right-click a word or pause to keep or cut it
+6. Use Cut fillers or Find retakes if you want
+7. Click Export and choose what you want:
+   - trimmed MP4 / audio
+   - SRT or VTT captions
+   - Premiere / Resolve XML
+   - Final Cut FCPXML
+
+Useful keys
+Space = play / pause
+Ctrl+Z = undo
+Ctrl+Y = redo
+Left / Right arrows = seek
+
+Privacy
+Everything runs on your computer. Videos are not uploaded. Projects and models are saved in:
+C:\Users\<you>\ScriptCut
+
+Supported files
+MP4, MOV, WEBM, MKV, MP3, WAV, M4A
+
+Project page
+https://github.com/kavindu0902/ScriptCut
